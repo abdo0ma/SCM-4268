@@ -107,15 +107,7 @@ For direct internal gRPC inspection use `k port-forward service/capacity 50051:5
 
 ## Evidence and handoff
 
-The local [API and security log](evidence/integration.log) contains real responses. Check the final line of the pipeline log before claiming deployment success. On a Docker-enabled machine run the pipeline through completion, review the log for sensitive data, then commit the refreshed evidence.
-
-```bash
-git add evidence/pipeline.log
-git commit -m "Record Compose, cluster and pod replacement results"
-gh repo create SCM-4268 --public --source=. --remote=origin --push
-```
-
-The last command requires an authenticated GitHub CLI and creates a public repository. The instructor's later public instruction supersedes the handout's private setting. Public source reveals the assignment number, from which the ID suffix can be inferred. Submit only your GitHub **profile URL** by 17 December 2026. Review the implementation and be ready to make the requested live change yourself.
+The [API and security tests](evidence/integration.log) and [successful deployment log](evidence/pipeline.log) include real responses. [GitHub Actions run 49844140284](https://github.com/abdo0ma/SCM-4268/actions/runs/49844140284) verified commit 154eb22 with Docker Compose, a kind cluster and a booking pod replacement. Both services passed the probe before and after replacement. The runner was temporary. Jenkins uses the same script through the [Jenkinsfile](Jenkinsfile). The recorded run was executed by GitHub Actions.
 
 Original implementation prepared with AI assistance for this assignment. No existing project was cloned. The three capacity_pb2 files are compiler output from the included contract. External libraries are listed in requirements.txt. The image base is the official Python 3.12 slim image.
 
