@@ -1,0 +1,7 @@
+{
+  "N": 4268,
+  "project": "Events",
+  "initial_capacity": 4288,
+  "max_seats_per_booking": 3,
+  "resources": {"4268-R1": 4288, "4268-R2": 4293, "4268-R3": 4298}
+}

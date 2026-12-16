@@ -1,0 +1,24 @@
+syntax = "proto3";
+package scm;
+
+service Capacity {
+  rpc Read (Resource) returns (Balance);
+  // Replace an existing reservation atomically. Zero units cancels it.
+  rpc Change (ChangeRequest) returns (Receipt);
+}
+message Resource { string resource_id = 1; }
+message Balance {
+  string resource_id = 1;
+  int32 remaining = 2;
+}
+message ChangeRequest {
+  string transaction_id = 1;
+  string resource_id = 2;
+  int32 units = 3;
+  // Zero for creation. Reject stale edits and repeated cancellations.
+  int32 expected_revision = 4;
+}
+message Receipt {
+  int32 revision = 1;
+  repeated Balance affected = 2;
+}
