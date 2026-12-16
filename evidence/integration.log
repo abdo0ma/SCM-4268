@@ -1,0 +1,31 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.3.5, pluggy-1.7.0 -- /tmp/scm312/bin/python
+cachedir: .pytest_cache
+rootdir: /home/abdo/.codex/.chatgpt-projects/g-p-6b22b30c7c088191957c63788a04515f/SCM-4268
+plugins: anyio-4.16.0
+collecting ... collected 4 items
+
+test_system.py::test_crud_live_socket_soap_and_roles WS {'error': 'Expected subscribe and resource_id'}
+WS {'error': 'Unknown event'}
+WS {'event_type': 'subscribed', 'resource_id': '4268-R1', 'remaining': 4288}
+WS {'transaction_id': '08655eeea48e474782f8aa4d9946372b', 'resource_id': '4268-R1', 'event_type': 'created', 'remaining': 4287}
+SOAP <s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/" xmlns:e="urn:scm:4268"><s:Body><e:AvailabilityResponse><e:remaining>4287</e:remaining></e:AvailabilityResponse></s:Body></s:Envelope>
+WS {'transaction_id': '08655eeea48e474782f8aa4d9946372b', 'resource_id': '4268-R1', 'event_type': 'updated', 'remaining': 4285}
+SOAP <s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/" xmlns:e="urn:scm:4268"><s:Body><e:AvailabilityResponse><e:remaining>4285</e:remaining></e:AvailabilityResponse></s:Body></s:Envelope>
+WS {'transaction_id': '08655eeea48e474782f8aa4d9946372b', 'resource_id': '4268-R1', 'event_type': 'cancelled', 'remaining': 4288}
+SOAP <s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/" xmlns:e="urn:scm:4268"><s:Body><e:AvailabilityResponse><e:remaining>4288</e:remaining></e:AvailabilityResponse></s:Body></s:Envelope>
+SOAP <s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/" xmlns:e="urn:scm:4268"><s:Body><s:Fault><faultcode>s:Client</faultcode><faultstring>Invalid resource or request</faultstring></s:Fault></s:Body></s:Envelope>
+REST POST 201 GET 200 PUT 200 DELETE 204 | user PUT/DELETE 403 | invalid PUT 422
+PASSED
+test_system.py::test_jwt_rest_and_handshake missing REST 401 WS 403
+malformed REST 401 WS 403
+signature REST 401 WS 403
+exp REST 401 WS 403
+iss REST 401 WS 403
+aud REST 401 WS 403
+PASSED
+test_system.py::test_boundaries_failed_moves_and_outage[pair0] Insufficient seats 409, failed transfer unchanged, offline writes 503, ledger retained
+PASSED
+test_system.py::test_grpc_concurrent_last_seat_and_duplicate_release PASSED
+
+============================== 4 passed in 4.41s ===============================
