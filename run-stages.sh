@@ -5,7 +5,7 @@ python -m pip install -q -r requirements.txt
 JWT_SECRET=$(python -c 'import secrets; print(secrets.token_hex(32))')
 export JWT_SECRET
 python -m pytest -vs
-echo "Building both images at $TAG"
+echo "Preparing both images at $TAG"
 command -v docker || { echo "STOP: Docker is unavailable. Images and cluster stages did not run."; exit 1; }
 docker compose build
 containers=yes
