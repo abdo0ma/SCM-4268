@@ -1,0 +1,24 @@
+<definitions xmlns="http://schemas.xmlsoap.org/wsdl/" xmlns:t="urn:scm:4268"
+ xmlns:x="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+ targetNamespace="urn:scm:4268">
+ <types><x:schema targetNamespace="urn:scm:4268" elementFormDefault="qualified">
+  <x:element name="Availability"><x:complexType><x:sequence>
+   <x:element name="resource_id" type="x:string"/>
+  </x:sequence></x:complexType></x:element>
+  <x:element name="AvailabilityResponse"><x:complexType><x:sequence>
+   <x:element name="remaining" type="x:int"/>
+  </x:sequence></x:complexType></x:element>
+ </x:schema></types>
+ <message name="Query"><part name="parameters" element="t:Availability"/></message>
+ <message name="Result"><part name="parameters" element="t:AvailabilityResponse"/></message>
+ <portType name="Tickets"><operation name="Availability"><input message="t:Query"/><output message="t:Result"/></operation></portType>
+ <binding name="TicketsSoap" type="t:Tickets">
+  <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+  <operation name="Availability"><soap:operation soapAction="urn:scm:4268/Availability"/>
+   <input><soap:body use="literal"/></input><output><soap:body use="literal"/></output>
+  </operation>
+ </binding>
+ <service name="TicketAvailability"><port name="Local" binding="t:TicketsSoap">
+  <soap:address location="http://127.0.0.1:8000/soap"/>
+ </port></service>
+</definitions>
