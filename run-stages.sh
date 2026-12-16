@@ -12,7 +12,7 @@ containers=yes
 docker compose up -d
 probe() {
   export BASE_URL=http://127.0.0.1:18068
-  curl --retry 15 --retry-delay 1 --retry-connrefused -fsS "$BASE_URL/openapi.json" -o /dev/null
+  curl --retry-all-errors --retry 15 --retry-delay 1 --retry-connrefused -fsS "$BASE_URL/openapi.json" -o /dev/null
   python smoke.py
 }
 echo "Compose integration"

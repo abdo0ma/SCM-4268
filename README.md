@@ -123,3 +123,4 @@ Original implementation prepared with AI assistance for this assignment. No exis
 
 Use a Jenkins Pipeline job named SCM-4268 with Pipeline script from SCM, the GitHub repository as the Git source, branch */main and script path Jenkinsfile. Use a dedicated Linux agent with the prerequisites above and access to its own Docker engine. Build Now runs the same pipeline and archives the log. The build URL in the console requires a Jenkins server reachable by the reviewer. A localhost URL works only on the host. Keep the Jenkins server authenticated and the lab services internal.
 
+The GitHub workflow runs the same checks on a fresh Ubuntu runner on pushes to main or manual dispatch. Its deployment-log artifact is separate from Jenkins history. Review the run status before submitting evidence.
