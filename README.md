@@ -118,3 +118,8 @@ gh repo create SCM-4268 --public --source=. --remote=origin --push
 The last command requires an authenticated GitHub CLI and creates a public repository. The instructor's later public instruction supersedes the handout's private setting. Public source reveals the assignment number, from which the ID suffix can be inferred. Submit only your GitHub **profile URL** by 17 December 2026. Review the implementation and be ready to make the requested live change yourself.
 
 Original implementation prepared with AI assistance for this assignment. No existing project was cloned. The three capacity_pb2 files are compiler output from the included contract. External libraries are listed in requirements.txt. The image base is the official Python 3.12 slim image.
+
+## Jenkins and hosted verification
+
+Use a Jenkins Pipeline job named SCM-4268 with Pipeline script from SCM, the GitHub repository as the Git source, branch */main and script path Jenkinsfile. Use a dedicated Linux agent with the prerequisites above and access to its own Docker engine. Build Now runs the same pipeline and archives the log. The build URL in the console requires a Jenkins server reachable by the reviewer. A localhost URL works only on the host. Keep the Jenkins server authenticated and the lab services internal.
+
