@@ -1,0 +1,16 @@
+services:
+  capacity:
+    image: scm-4268-capacity:${TAG:-v1}
+    build:
+      context: .
+      dockerfile: Dockerfile.capacity
+  booking:
+    image: scm-4268-booking:${TAG:-v1}
+    build:
+      context: .
+      dockerfile: Dockerfile.booking
+    environment:
+      CAPACITY_ADDR: capacity:50051
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET first}
+    depends_on: [capacity]
+    ports: ["127.0.0.1:${HTTP_PORT:-8000}:8000"]

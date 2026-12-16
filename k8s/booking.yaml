@@ -1,0 +1,43 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: booking
+  namespace: scm-4268
+spec:
+  type: ClusterIP
+  selector: {app: booking}
+  ports:
+    - port: 8000
+      targetPort: 8000
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: booking
+  namespace: scm-4268
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector:
+    matchLabels: {app: booking}
+  template:
+    metadata:
+      labels: {app: booking}
+    spec:
+      containers:
+        - name: booking
+          image: scm-4268-booking:v1
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8000
+          readinessProbe:
+            tcpSocket: {port: 8000}
+            periodSeconds: 2
+          env:
+            - name: CAPACITY_ADDR
+              value: capacity:50051
+            - name: JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: booking-auth
+                  key: JWT_SECRET

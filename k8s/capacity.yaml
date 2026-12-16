@@ -1,0 +1,38 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: capacity
+  namespace: scm-4268
+spec:
+  type: ClusterIP
+  selector: {app: capacity}
+  ports:
+    - port: 50051
+      targetPort: 50051
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: capacity
+  namespace: scm-4268
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector:
+    matchLabels: {app: capacity}
+  template:
+    metadata:
+      labels: {app: capacity}
+    spec:
+      containers:
+        - name: capacity
+          image: scm-4268-capacity:v1
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 50051
+          readinessProbe:
+            tcpSocket: {port: 50051}
+            periodSeconds: 2
+          env:
+            - name: GRPC_BIND
+              value: "0.0.0.0:50051"
